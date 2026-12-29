@@ -1,8 +1,10 @@
 export const SITE = {
   NAME: "Ludmila",
-  URL: "https://ludylops.com",
+  // ludylops.com redirects here, so canonical and share URLs must use this host.
+  URL: "https://www.ludylops.com.br",
   DESCRIPTION:
-    "Crio vídeos sobre jogos no YouTube e construo ferramentas com IA e automação para quem, como eu, vive de criar.",
+    "Desenvolvedora de IA e automação e criadora de vídeos sobre jogos no YouTube. Meus projetos, meu canal, o que ando jogando e como falar comigo.",
+  EMAIL: "contato@ludylops.com.br",
   YT_LUDYLOPS_URL: "https://www.youtube.com/@ludylops",
   YT_GAMES_URL: "https://www.youtube.com/@ludylopsGames",
   GH_URL: "https://github.com/ludmila-omlopes",

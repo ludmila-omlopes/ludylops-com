@@ -1,10 +1,12 @@
-﻿import Link from "next/link";
+﻿import Image from "next/image";
+import Link from "next/link";
 import { GlitchVerb } from "@/components/GlitchVerb";
 import { SITE } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { getListedBlogPosts } from "@/lib/blog-posts";
 import { CHANNEL_STATS } from "@/lib/channel-stats";
-import { PROJECTS } from "@/lib/projects";
+import { FEATURED_PROJECTS, PROJECTS } from "@/lib/projects";
+import { SERIES } from "@/lib/series";
 
 const LABEL_STYLE = {
   fontSize: 13,
@@ -75,8 +77,8 @@ export default function HomePage() {
 
           <div className="home-intro" style={{ marginTop: 40, maxWidth: 540 }}>
             <p style={{ margin: 0, fontSize: 19, lineHeight: 1.5 }}>
-              Crio vídeos sobre jogos no YouTube e construo ferramentas com IA e automação para
-              quem, como eu, vive de criar.
+              Sou desenvolvedora de IA e automação e faço vídeos sobre jogos no YouTube. Aqui ficam
+              os projetos que construí, o canal, o que ando jogando e um jeito de falar comigo.
             </p>
           </div>
         </div>
@@ -93,10 +95,13 @@ export default function HomePage() {
               minHeight: 480,
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/ludmila.jpg"
               alt="Ludmila"
+              width={1104}
+              height={1472}
+              priority
+              sizes="(max-width: 1180px) min(100vw, 520px), 42vw"
               style={{
                 width: "100%",
                 height: "100%",
@@ -108,54 +113,65 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* MAIN AREAS: the two things I do, then Agora and the blog */}
+      {/* PORTFOLIO: projects, channel, games, then Agora, the blog and contact */}
       <section className="home-pillars">
-        {[
-          {
-            title: "Crio.",
-            links: [
-              {
-                href: "/youtube",
-                title: "YouTube",
-                description: "Vídeos editados no Ludylops. Campanhas e lives no LudylopsGames.",
-                meta: `2 canais · +${CHANNEL_STATS.liveHours} h de live`,
-              },
-            ],
-          },
-          {
-            title: "Construo.",
-            links: [
-              {
-                href: "/servicos",
-                title: "Serviços",
-                description:
-                  "Automação, IA e sistemas sob medida pra quem cria. Menos trabalho chato, mais tempo criando.",
-                meta: "automação · IA · sites",
-              },
-              {
-                href: "/build",
-                title: "Projetos",
-                description: "Ferramentas open source para a minha live, e algumas para todo mundo.",
-                meta: `${PROJECTS.length} projetos · open source`,
-              },
-            ],
-          },
-        ].map((pillar) => (
-          <div className="home-pillar" key={pillar.title}>
-            <h2 className="home-pillar-title">{pillar.title}</h2>
-            <div className="home-pillar-links">
-              {pillar.links.map((link) => (
-                <Link className="home-pillar-link" key={link.href} href={link.href}>
-                  <span className="home-pillar-link-title">{link.title}</span>
-                  <span className="home-pillar-link-description">{link.description}</span>
-                  <span className="home-pillar-link-meta">
-                    {link.meta} <span aria-hidden>→</span>
-                  </span>
-                </Link>
-              ))}
-            </div>
+        <div className="home-pillar">
+          <h2 className="home-pillar-title">Construo.</h2>
+          <div className="home-pillar-links">
+            {FEATURED_PROJECTS.map((project) => (
+              <a
+                className="home-pillar-link"
+                key={project.href}
+                href={project.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="home-pillar-link-title">{project.title}</span>
+                <span className="home-pillar-link-description">{project.description}</span>
+                <span className="home-pillar-link-meta" aria-hidden>
+                  ↗
+                </span>
+              </a>
+            ))}
+            <Link className="home-pillar-more" href="/build">
+              Ver todos os {PROJECTS.length} projetos <span aria-hidden>→</span>
+            </Link>
           </div>
-        ))}
+        </div>
+
+        <div className="home-pillar">
+          <h2 className="home-pillar-title">Crio.</h2>
+          <div className="home-pillar-links">
+            <Link className="home-pillar-link" href="/youtube">
+              <span className="home-pillar-link-title">YouTube</span>
+              <span className="home-pillar-link-description">
+                Vídeos editados no Ludylops. Campanhas e lives no LudylopsGames. Juntos, já passaram
+                de {CHANNEL_STATS.views} visualizações.
+              </span>
+              <span className="home-pillar-link-meta">
+                2 canais · +{CHANNEL_STATS.liveHours} h de live <span aria-hidden>→</span>
+              </span>
+            </Link>
+          </div>
+        </div>
+
+        <div className="home-pillar" id="jogos">
+          <h2 className="home-pillar-title">Jogo.</h2>
+          <div className="home-pillar-links">
+            <p className="home-pillar-text">
+              Campanhas inteiras ao vivo, do começo ao fim, com o chat junto.
+            </p>
+            <ul className="home-games">
+              {SERIES.map((series) => (
+                <li key={series.title}>
+                  <a href={series.url} target="_blank" rel="noreferrer">
+                    {series.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
         {[
           {
@@ -181,8 +197,30 @@ export default function HomePage() {
             </span>
           </Link>
         ))}
-      </section>
 
+        <div className="home-pillar home-pillar--last" id="contato">
+          <h2 className="home-pillar-title">Contato.</h2>
+          <div className="home-pillar-links">
+            <p className="home-pillar-text">
+              Quer conversar sobre um projeto, um vídeo ou um jogo? Me escreve.
+            </p>
+            <a className="home-contact-email" href={`mailto:${SITE.EMAIL}`}>
+              {SITE.EMAIL}
+            </a>
+            <p className="home-pillar-text">
+              Também estou no{" "}
+              <a href={SITE.DC_URL} target="_blank" rel="noreferrer">
+                Discord
+              </a>{" "}
+              e no{" "}
+              <a href={SITE.GH_URL} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

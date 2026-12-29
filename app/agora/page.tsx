@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getRecentGithubRepos } from "@/lib/github";
 import { SITE } from "@/lib/site";
 import { getLatestYoutubeVideos, getLatestYoutubeVods, metaLine } from "@/lib/youtube-vods";
@@ -122,9 +121,11 @@ export default async function AgoraPage() {
         <section className="now-row">
           <h2 className="now-label">Contato</h2>
           <p className="now-detail">
-            Para falar de um projeto, escreva para{" "}
-            <a href="mailto:contato@ludylops.com.br">contato@ludylops.com.br</a>. O jeito como eu
-            trabalho está em <Link href="/servicos">Serviços</Link>.
+            Me escreve em <a href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</a> ou me chama no{" "}
+            <a href={SITE.DC_URL} target="_blank" rel="noreferrer">
+              Discord
+            </a>
+            .
           </p>
         </section>
       </div>

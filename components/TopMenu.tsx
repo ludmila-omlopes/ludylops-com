@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SITE } from "@/lib/site";
 
 const ITEMS: Array<[string, string]> = [
-  ["/youtube", "YouTube"],
   ["/build", "Projetos"],
-  ["/servicos", "Serviços"],
+  ["/youtube", "YouTube"],
+  ["/#jogos", "Jogos"],
   ["/blog", "Blog"],
+  ["/#contato", "Contato"],
 ];
 
 export function TopMenu() {
@@ -67,15 +67,6 @@ export function TopMenu() {
             </Link>
           );
         })}
-        <a
-          className="site-nav-link"
-          href={SITE.GH_URL}
-          target="_blank"
-          rel="noreferrer"
-          style={{ color: "var(--fg)", textDecoration: "none", fontSize: 15 }}
-        >
-          GitHub
-        </a>
       </nav>
     </header>
   );

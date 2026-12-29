@@ -13,11 +13,6 @@ export const OG_AREAS = {
     title: "YouTube.",
     text: "Vídeos editados no Ludylops. Campanhas e lives no LudylopsGames.",
   },
-  servicos: {
-    path: "/servicos",
-    title: "Você cria. Eu automatizo o resto.",
-    text: "Automação, IA e sistemas sob medida pra quem cria.",
-  },
   build: {
     path: "/build",
     title: "Projetos.",
@@ -55,9 +50,8 @@ async function loadGoogleFont(family: string, weight: number, text: string): Pro
 
 export async function renderAreaCard(area: OgArea): Promise<Response> {
   const { path: areaPath, title, text } = OG_AREAS[area];
-  const footer = `ludylops.com${areaPath}`;
-  const isLongTitle = title.length > 12;
-  const titleSize = isLongTitle ? 88 : 156;
+  const footer = `ludylops.com.br${areaPath}`;
+  const titleSize = 156;
 
   const photo = await readFile(path.join(process.cwd(), "public", "ludmila.jpg"));
   const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
