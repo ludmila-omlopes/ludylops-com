@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getBlogPosts } from "@/lib/blog-posts";
 import { SITE } from "@/lib/site";
 
-const staticRoutes = ["", "/blog", "/youtube", "/build", "/agora"];
+const staticRoutes = ["", "/blog", "/youtube", "/build", "/sobre", "/agora"];
 
 function toLastModified(date: string) {
   const parsed = new Date(`${date}T00:00:00.000Z`);

@@ -18,6 +18,11 @@ export const OG_AREAS = {
     title: "Projetos.",
     text: "Ferramentas open source para a minha live, e algumas para todo mundo.",
   },
+  sobre: {
+    path: "/sobre",
+    title: "Sobre mim.",
+    text: "Engenheira de formação, curiosa por natureza.",
+  },
   agora: {
     path: "/agora",
     title: "Agora.",

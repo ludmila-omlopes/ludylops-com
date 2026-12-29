@@ -24,9 +24,9 @@ export default function HomePage() {
     name: SITE.NAME,
     url: SITE.URL,
     image: `${SITE.URL}/ludpfp.jpg`,
-    jobTitle: "Desenvolvedora e criadora de conteúdo",
+    jobTitle: "Engenheira e criadora de conteúdo",
     description: SITE.DESCRIPTION,
-    knowsAbout: ["Criação de conteúdo", "YouTube", "Jogos", "Inteligência artificial", "Automação", "Desenvolvimento web"],
+    knowsAbout: ["Criação de conteúdo", "YouTube", "Jogos", "Game design", "Inteligência artificial", "Automação", "Desenvolvimento web"],
     sameAs: [SITE.YT_LUDYLOPS_URL, SITE.YT_GAMES_URL, SITE.GH_URL, SITE.X_URL, SITE.TH_URL, SITE.DC_URL],
   };
 
@@ -77,8 +77,8 @@ export default function HomePage() {
 
           <div className="home-intro" style={{ marginTop: 40, maxWidth: 540 }}>
             <p style={{ margin: 0, fontSize: 19, lineHeight: 1.5 }}>
-              Sou desenvolvedora de IA e automação e faço vídeos sobre jogos no YouTube. Aqui ficam
-              os projetos que construí, o canal, o que ando jogando e um jeito de falar comigo.
+              Engenheira de formação, curiosa por natureza. Construo ferramentas com IA, estudo game
+              design e conto tudo no YouTube.
             </p>
           </div>
         </div>

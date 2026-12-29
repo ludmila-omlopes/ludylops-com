@@ -876,6 +876,22 @@ a.now-title:hover {
   text-underline-offset: 4px;
 }
 
+.about-text {
+  max-width: 680px;
+  display: grid;
+  gap: 18px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.about-text p {
+  margin: 0;
+}
+
+.about-text a {
+  text-underline-offset: 4px;
+}
+
 .now-repos {
   display: grid;
   gap: 26px;
@@ -1325,5 +1341,17 @@ a.now-title:hover {
 
   .stream-section-heading {
     gap: 12px;
+  }
+}
+
+/* Keeps the six menu items on one line on common phones. */
+@media (max-width: 420px) {
+  .site-nav {
+    gap: 10px !important;
+  }
+
+  .site-nav-link {
+    font-size: 13px !important;
+    letter-spacing: -0.02em;
   }
 }

@@ -8,6 +8,7 @@ const ITEMS: Array<[string, string]> = [
   ["/youtube", "YouTube"],
   ["/#jogos", "Jogos"],
   ["/blog", "Blog"],
+  ["/sobre", "Sobre"],
   ["/#contato", "Contato"],
 ];
 

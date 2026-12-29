@@ -3,7 +3,7 @@ export const SITE = {
   // ludylops.com redirects here, so canonical and share URLs must use this host.
   URL: "https://www.ludylops.com.br",
   DESCRIPTION:
-    "Desenvolvedora de IA e automação e criadora de vídeos sobre jogos no YouTube. Meus projetos, meu canal, o que ando jogando e como falar comigo.",
+    "Engenheira de formação, curiosa por natureza. Construo ferramentas com IA, estudo game design e conto tudo no YouTube.",
   EMAIL: "contato@ludylops.com.br",
   YT_LUDYLOPS_URL: "https://www.youtube.com/@ludylops",
   YT_GAMES_URL: "https://www.youtube.com/@ludylopsGames",
@@ -11,5 +11,6 @@ export const SITE = {
   X_URL: "https://x.com/ludylops",
   TH_URL: "https://www.threads.com/@ludylops",
   DC_URL: "https://discord.gg/qGHZxtXDAK",
+  CORRE_PANCINHA_URL: "https://ludylops.itch.io/corre-pancinha",
   LUDYLOPS_LIVE: "https://ludylops.live",
 } as const;

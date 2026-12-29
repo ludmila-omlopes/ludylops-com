@@ -27,7 +27,7 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
-const DEFAULT_TITLE = "Ludmila | Criadora no YouTube, dev de IA e automação";
+const DEFAULT_TITLE = "Ludmila | Projetos, YouTube e jogos";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.URL),
