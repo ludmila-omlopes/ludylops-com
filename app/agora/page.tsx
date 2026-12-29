@@ -63,7 +63,7 @@ export default async function AgoraPage() {
         >
           Agora.
         </h1>
-        <p className="simple-lede" style={{ marginTop: 16, fontSize: 18, maxWidth: 620, lineHeight: 1.4 }}>
+        <p className="simple-lede" style={{ marginTop: 32, fontSize: 18, maxWidth: 620, lineHeight: 1.4 }}>
           O que estou jogando, gravando e construindo neste momento. A página se atualiza sozinha
           com o YouTube e o GitHub.
         </p>

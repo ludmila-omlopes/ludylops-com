@@ -56,7 +56,7 @@ export default function TinkerPage() {
         >
           Lab.
         </h1>
-        <p className="simple-lede" style={{ marginTop: 16, fontSize: 18, maxWidth: 620, lineHeight: 1.4 }}>
+        <p className="simple-lede" style={{ marginTop: 32, fontSize: 18, maxWidth: 620, lineHeight: 1.4 }}>
           Hardware em que eu tenho mergulhado. Textos, fotos e a ocasional história de
           advertência.
         </p>
