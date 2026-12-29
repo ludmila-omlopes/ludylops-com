@@ -16,6 +16,12 @@ const LABEL_STYLE = {
   fontWeight: 500,
 };
 
+const SOCIALS: Array<[string, string]> = [
+  ["Threads", SITE.TH_URL],
+  ["X", SITE.X_URL],
+  ["Discord", SITE.DC_URL],
+];
+
 export default function HomePage() {
   const postCount = getListedBlogPosts().length;
   const personJsonLd = {
@@ -113,7 +119,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* PORTFOLIO: projects, channel, games, then Agora, the blog and contact */}
+      {/* PORTFOLIO: projects, channel, games and contact */}
       <section className="home-pillars">
         <div className="home-pillar">
           <h2 className="home-pillar-title">Construo.</h2>
@@ -152,6 +158,27 @@ export default function HomePage() {
                 2 canais · +{CHANNEL_STATS.liveHours} h de live <span aria-hidden>→</span>
               </span>
             </Link>
+            <Link className="home-pillar-link" href="/blog">
+              <span className="home-pillar-link-title">Blog</span>
+              <span className="home-pillar-link-description">
+                Textos sobre tech, jogos, IA e experimentos.
+              </span>
+              <span className="home-pillar-link-meta">
+                {postCount} textos <span aria-hidden>→</span>
+              </span>
+            </Link>
+            <div className="home-pillar-link">
+              <h3 className="home-pillar-link-title">Redes sociais</h3>
+              <ul className="home-socials">
+                {SOCIALS.map(([label, href]) => (
+                  <li key={href}>
+                    <a href={href} target="_blank" rel="noreferrer">
+                      {label} <span aria-hidden>↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -172,31 +199,6 @@ export default function HomePage() {
             </ul>
           </div>
         </div>
-
-        {[
-          {
-            href: "/agora",
-            title: "Agora.",
-            description: "O que estou jogando, gravando e construindo neste momento.",
-            meta: "atualiza sozinha",
-          },
-          {
-            href: "/blog",
-            title: "Blog.",
-            description: "Textos sobre tech, jogos, IA e experimentos.",
-            meta: `${postCount} textos`,
-          },
-        ].map((row) => (
-          <Link className="home-pillar home-pillar--minor" key={row.href} href={row.href}>
-            <span className="home-pillar-title">{row.title}</span>
-            <span className="home-pillar-link">
-              <span className="home-pillar-link-description">{row.description}</span>
-              <span className="home-pillar-link-meta">
-                {row.meta} <span aria-hidden>→</span>
-              </span>
-            </span>
-          </Link>
-        ))}
 
         <div className="home-pillar home-pillar--last" id="contato">
           <h2 className="home-pillar-title">Contato.</h2>

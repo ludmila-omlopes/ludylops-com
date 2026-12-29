@@ -635,7 +635,7 @@ button {
   margin-top: 16px;
 }
 
-/* Home: projects, channel and games, then quieter rows and contact */
+/* Home: projects, content, games and contact */
 
 .home-pillars {
   margin-top: 30px;
@@ -715,8 +715,7 @@ button {
   white-space: nowrap;
 }
 
-.home-pillar-link:hover .home-pillar-link-title,
-.home-pillar--minor:hover .home-pillar-title {
+a.home-pillar-link:hover .home-pillar-link-title {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.12em;
@@ -739,6 +738,27 @@ button {
 }
 
 .home-pillar-text a {
+  text-underline-offset: 4px;
+}
+
+.home-pillar-link h3 {
+  margin: 0;
+}
+
+.home-socials {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: 16px;
+}
+
+.home-socials a {
+  display: inline-block;
+  padding: 6px 0;
   text-underline-offset: 4px;
 }
 
@@ -787,26 +807,6 @@ button {
 /* The footer draws its own rule right below. */
 .home-pillar--last {
   border-bottom: 0;
-}
-
-.home-pillar--minor {
-  align-items: baseline;
-  padding-top: 30px;
-  padding-bottom: 30px;
-}
-
-.home-pillar--minor .home-pillar-title {
-  font-size: clamp(40px, 4.4vw, 64px);
-  letter-spacing: -0.04em;
-}
-
-.home-pillar--minor .home-pillar-link {
-  padding: 0;
-}
-
-.home-pillar--minor .home-pillar-link-description {
-  grid-column: 1;
-  grid-row: 1;
 }
 
 /* Blog index: one heading per topic */
@@ -989,15 +989,6 @@ a.now-title:hover {
     font-size: clamp(54px, 13vw, 92px);
   }
 
-  .home-pillar--minor {
-    gap: 12px;
-    padding: 26px 24px;
-  }
-
-  .home-pillar--minor .home-pillar-title {
-    font-size: clamp(40px, 10vw, 64px);
-  }
-
   .simple-hero,
   .post-article {
     padding-left: 24px !important;
@@ -1170,10 +1161,6 @@ a.now-title:hover {
     padding: 56px 18px 64px;
   }
 
-  .home-pillar--minor {
-    padding: 22px 18px;
-  }
-
   .home-pillar-title {
     font-size: clamp(46px, 16vw, 66px);
   }
@@ -1186,10 +1173,6 @@ a.now-title:hover {
     grid-column: 1;
     grid-row: 3;
     text-align: left;
-  }
-
-  .home-pillar--minor .home-pillar-link-meta {
-    grid-row: 2;
   }
 
   .home-intro p,
