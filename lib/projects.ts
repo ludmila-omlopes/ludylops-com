@@ -54,6 +54,16 @@ export const PROJECTS: Project[] = [
     ],
     href: "https://filazo.app",
     repo: `${GITHUB}/filazo`,
+    shots: [
+      {
+        src: "/projects/filazo-jogando.webp",
+        alt: "Biblioteca no filazo.app, com três jogos em andamento e as horas jogadas em cada um",
+      },
+      {
+        src: "/projects/filazo-hoje.webp",
+        alt: "Tela “Que tipo de noite é hoje?” do filazo.app, com um jogo sugerido para jogar",
+      },
+    ],
     featured: true,
   },
   {
