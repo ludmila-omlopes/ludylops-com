@@ -9,6 +9,7 @@ export const SITE = {
   YT_GAMES_URL: "https://www.youtube.com/@ludylopsGames",
   GH_URL: "https://github.com/ludmila-omlopes",
   X_URL: "https://x.com/ludylops",
+  IG_URL: "https://www.instagram.com/ludylops",
   TH_URL: "https://www.threads.com/@ludylops",
   DC_URL: "https://discord.gg/qGHZxtXDAK",
   CORRE_PANCINHA_URL: "https://ludylops.itch.io/corre-pancinha",

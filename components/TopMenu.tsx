@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 const ITEMS: Array<[string, string]> = [
   ["/build", "Projetos"],
   ["/youtube", "YouTube"],
-  ["/#jogos", "Jogos"],
   ["/blog", "Blog"],
   ["/sobre", "Sobre"],
   ["/#contato", "Contato"],

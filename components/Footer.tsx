@@ -27,6 +27,9 @@ export function Footer() {
         <a href={SITE.GH_URL} target="_blank" rel="noreferrer" style={linkStyle}>
           GitHub
         </a>
+        <a href={SITE.IG_URL} target="_blank" rel="noreferrer" style={linkStyle}>
+          Instagram
+        </a>
         <a href={SITE.X_URL} target="_blank" rel="noreferrer" style={linkStyle}>
           X
         </a>

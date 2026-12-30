@@ -6,7 +6,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { getListedBlogPosts } from "@/lib/blog-posts";
 import { CHANNEL_STATS } from "@/lib/channel-stats";
 import { FEATURED_PROJECTS, PROJECTS } from "@/lib/projects";
-import { SERIES } from "@/lib/series";
 
 const LABEL_STYLE = {
   fontSize: 13,
@@ -17,6 +16,7 @@ const LABEL_STYLE = {
 };
 
 const SOCIALS: Array<[string, string]> = [
+  ["Instagram", SITE.IG_URL],
   ["Threads", SITE.TH_URL],
   ["X", SITE.X_URL],
   ["Discord", SITE.DC_URL],
@@ -33,7 +33,7 @@ export default function HomePage() {
     jobTitle: "Engenheira e criadora de conteúdo",
     description: SITE.DESCRIPTION,
     knowsAbout: ["Criação de conteúdo", "YouTube", "Jogos", "Game design", "Inteligência artificial", "Automação", "Desenvolvimento web"],
-    sameAs: [SITE.YT_LUDYLOPS_URL, SITE.YT_GAMES_URL, SITE.GH_URL, SITE.X_URL, SITE.TH_URL, SITE.DC_URL],
+    sameAs: [SITE.YT_LUDYLOPS_URL, SITE.YT_GAMES_URL, SITE.GH_URL, SITE.X_URL, SITE.IG_URL, SITE.TH_URL, SITE.DC_URL],
   };
 
   return (
@@ -119,7 +119,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* PORTFOLIO: projects, channel, games and contact */}
+      {/* PORTFOLIO: projects, channel, and contact */}
       <section className="home-pillars">
         <div className="home-pillar">
           <h2 className="home-pillar-title">Construo.</h2>
@@ -179,24 +179,6 @@ export default function HomePage() {
                 ))}
               </ul>
             </div>
-          </div>
-        </div>
-
-        <div className="home-pillar" id="jogos">
-          <h2 className="home-pillar-title">Jogo.</h2>
-          <div className="home-pillar-links">
-            <p className="home-pillar-text">
-              Campanhas inteiras ao vivo, do começo ao fim, com o chat junto.
-            </p>
-            <ul className="home-games">
-              {SERIES.map((series) => (
-                <li key={series.title}>
-                  <a href={series.url} target="_blank" rel="noreferrer">
-                    {series.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
 
