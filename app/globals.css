@@ -124,10 +124,14 @@ button {
   pointer-events: none;
 }
 
+/* Out of flow: random scramble glyphs can be wider than any real word, and in flow
+   they would widen the hero column and make the photo below jump. The invisible
+   measures above already reserve the room for the longest word. */
 .glitch-verb-word {
-  grid-area: word;
+  position: absolute;
+  top: 0;
+  left: 0.04em;
   white-space: pre;
-  min-width: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -631,279 +635,7 @@ button {
   margin-top: 16px;
 }
 
-.services-page {
-  background: var(--bg);
-  color: var(--fg);
-  min-height: 100%;
-  overflow-wrap: break-word;
-}
-
-.services-hero {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 48px 40px 42px;
-}
-
-.services-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(360px, 0.65fr);
-  gap: 56px;
-  align-items: end;
-}
-
-.services-title-wrap {
-  display: grid;
-  gap: 18px;
-  min-width: 0;
-}
-
-.services-hero-mark {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  color: color-mix(in srgb, var(--fg) 78%, transparent);
-}
-
-.services-hero-mark .services-format-mark {
-  width: 28px;
-  height: 28px;
-  opacity: 1;
-}
-
-.services-title {
-  margin: 0;
-  font-size: clamp(64px, 8.6vw, 122px);
-  font-weight: 800;
-  line-height: 0.88;
-  letter-spacing: -0.05em;
-  max-width: 860px;
-  min-width: 0;
-}
-
-.services-hero-copy {
-  max-width: 640px;
-  min-width: 0;
-  display: grid;
-  gap: 18px;
-  font-size: 18px;
-  line-height: 1.5;
-}
-
-.services-hero-copy p,
-.services-row p,
-.services-format-copy p,
-.services-process-copy p,
-.services-contact-copy p {
-  margin: 0;
-}
-
-.services-note {
-  margin-top: 4px !important;
-  padding-top: 18px;
-  border-top: 1px solid color-mix(in srgb, var(--fg) 28%, transparent);
-  opacity: 0.86;
-}
-
-.services-proof {
-  font-size: 15px;
-  opacity: 0.7;
-}
-
-.services-proof a,
-.services-process-copy a {
-  text-underline-offset: 4px;
-}
-
-.services-section {
-  max-width: 1400px;
-  margin: 48px auto 0;
-  padding: 44px 40px 0;
-  border-top: 1px solid var(--fg);
-}
-
-.services-section-heading {
-  margin-bottom: 26px;
-}
-
-.services-section-heading > *,
-.services-row > *,
-.services-process > *,
-.services-contact > * {
-  min-width: 0;
-}
-
-.services-section-heading h2,
-.services-process h2,
-.services-contact h2 {
-  margin: 0;
-  font-size: clamp(36px, 5vw, 64px);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-}
-
-.services-section-intro {
-  max-width: 680px;
-  margin: 16px 0 0;
-  font-size: 17px;
-  line-height: 1.5;
-  opacity: 0.82;
-}
-
-.services-row-list {
-  border-top: 1px solid color-mix(in srgb, var(--fg) 34%, transparent);
-}
-
-.services-row {
-  display: grid;
-  grid-template-columns: 70px minmax(0, 0.86fr) minmax(320px, 1fr);
-  gap: 28px;
-  align-items: start;
-  padding: 30px 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--fg) 34%, transparent);
-}
-
-.services-row:last-child {
-  border-bottom: none;
-}
-
-.services-row-number {
-  font-size: 15px;
-  opacity: 0.55;
-}
-
-.services-row h3 {
-  margin: 0;
-  font-size: clamp(34px, 4vw, 54px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.services-row p {
-  max-width: 460px;
-  margin-top: 12px;
-  font-size: 15px;
-  line-height: 1.45;
-  opacity: 0.75;
-}
-
-.services-help-copy {
-  min-width: 0;
-}
-
-.services-help-panel {
-  min-height: 138px;
-  display: grid;
-  align-content: center;
-  padding-left: 28px;
-  border-left: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
-}
-
-.services-help-examples {
-  margin: 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 10px;
-  font-size: 15px;
-  line-height: 1.45;
-  opacity: 0.82;
-  list-style: square;
-}
-
-.services-format-deliverables {
-  margin: 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 8px;
-  font-size: 15px;
-  line-height: 1.45;
-  opacity: 0.82;
-}
-
-.services-format-row {
-  grid-template-columns: 70px minmax(0, 0.72fr) minmax(320px, 1.1fr);
-}
-
-.services-format-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-}
-
-.services-format-mark {
-  width: 24px;
-  height: 24px;
-  flex: 0 0 auto;
-  opacity: 0.75;
-}
-
-.services-format-copy {
-  display: grid;
-  gap: 14px;
-}
-
-.services-format-copy p {
-  max-width: 620px;
-  font-size: 16px;
-  line-height: 1.5;
-  opacity: 0.8;
-}
-
-.services-format-detail {
-  max-width: 620px;
-  font-size: 15px !important;
-  line-height: 1.45 !important;
-  opacity: 0.72;
-}
-
-.services-section .project-list {
-  margin-left: -40px;
-  margin-right: -40px;
-}
-
-.services-process-copy {
-  display: grid;
-  gap: 18px;
-  margin-top: 18px;
-  font-size: 18px;
-  line-height: 1.55;
-  opacity: 0.86;
-}
-
-.services-process-body {
-  min-width: 0;
-  max-width: 760px;
-}
-
-.services-contact {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(340px, 0.6fr);
-  gap: 54px;
-  align-items: start;
-  padding-bottom: 60px;
-  /* projects list already draws a full-width rule above; avoid a doubled divider */
-  border-top: none;
-}
-
-.services-contact-copy {
-  max-width: 560px;
-  font-size: 17px;
-  line-height: 1.55;
-  opacity: 0.86;
-}
-
-.services-email-link {
-  display: block;
-  width: fit-content;
-  margin-top: 14px;
-  font-size: 15px;
-  font-weight: 700;
-  text-underline-offset: 4px;
-}
-
-/* Home: two pillars (Crio / Construo), then a quieter blog row */
+/* Home: projects, content, games and contact */
 
 .home-pillars {
   margin-top: 30px;
@@ -915,7 +647,7 @@ button {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 64px;
   align-items: start;
-  padding: 44px 40px;
+  padding: 60px 40px 68px;
   border-bottom: 1px solid var(--fg);
   color: inherit;
   text-decoration: none;
@@ -939,13 +671,13 @@ button {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px 24px;
   align-items: baseline;
-  padding: 22px 0;
+  padding: 26px 0;
   color: inherit;
   text-decoration: none;
 }
 
 .home-pillar-link:first-child {
-  padding-top: 6px;
+  padding-top: 0;
 }
 
 .home-pillar-link:last-child {
@@ -959,11 +691,10 @@ button {
 .home-pillar-link-title {
   grid-column: 1;
   grid-row: 1;
-  font-family: var(--font-display);
-  font-size: clamp(36px, 3.6vw, 56px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: clamp(21px, 1.7vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .home-pillar-link-description {
@@ -972,6 +703,7 @@ button {
   max-width: 540px;
   font-size: 16px;
   line-height: 1.5;
+  opacity: 0.72;
 }
 
 .home-pillar-link-meta {
@@ -983,31 +715,98 @@ button {
   white-space: nowrap;
 }
 
-.home-pillar-link:hover .home-pillar-link-title,
-.home-pillar--minor:hover .home-pillar-title {
+a.home-pillar-link:hover .home-pillar-link-title {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.12em;
 }
 
-.home-pillar--minor {
-  align-items: baseline;
-  padding-top: 30px;
-  padding-bottom: 30px;
+.home-pillar-more {
+  width: fit-content;
+  margin-top: 26px;
+  font-size: 16px;
+  font-weight: 700;
+  text-underline-offset: 4px;
 }
 
-.home-pillar--minor .home-pillar-title {
-  font-size: clamp(40px, 4.4vw, 64px);
-  letter-spacing: -0.04em;
+.home-pillar-text {
+  max-width: 540px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--fg) 72%, transparent);
 }
 
-.home-pillar--minor .home-pillar-link {
+.home-pillar-text a {
+  text-underline-offset: 4px;
+}
+
+.home-pillar-link h3 {
+  margin: 0;
+}
+
+.home-socials {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 0;
   padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: 16px;
 }
 
-.home-pillar--minor .home-pillar-link-description {
-  grid-column: 1;
-  grid-row: 1;
+.home-socials a {
+  display: inline-block;
+  padding: 6px 0;
+  text-underline-offset: 4px;
+}
+
+.home-games {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+
+.home-games a {
+  font-size: clamp(21px, 1.7vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.home-games a:hover,
+.home-contact-email:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+.home-contact-email {
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px 0 12px;
+  font-size: clamp(21px, 1.7vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+/* Keeps menu anchors clear of the sticky header. */
+#jogos,
+#contato {
+  scroll-margin-top: 58px;
+}
+
+/* The footer draws its own rule right below. */
+.home-pillar--last {
+  border-bottom: 0;
 }
 
 /* Blog index: one heading per topic */
@@ -1074,6 +873,22 @@ a.now-title:hover {
 
 .now-detail a {
   color: inherit;
+  text-underline-offset: 4px;
+}
+
+.about-text {
+  max-width: 680px;
+  display: grid;
+  gap: 18px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.about-text p {
+  margin: 0;
+}
+
+.about-text a {
   text-underline-offset: 4px;
 }
 
@@ -1166,21 +981,12 @@ a.now-title:hover {
 
   .home-pillar {
     grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 34px 24px;
+    gap: 44px;
+    padding: 56px 24px 64px;
   }
 
   .home-pillar-title {
     font-size: clamp(54px, 13vw, 92px);
-  }
-
-  .home-pillar--minor {
-    gap: 12px;
-    padding: 26px 24px;
-  }
-
-  .home-pillar--minor .home-pillar-title {
-    font-size: clamp(40px, 10vw, 64px);
   }
 
   .simple-hero,
@@ -1280,68 +1086,6 @@ a.now-title:hover {
   .stream-tools-copy {
     justify-self: start;
   }
-
-  .services-hero {
-    padding: 42px 24px 36px;
-  }
-
-  .services-hero-grid,
-  .services-section-heading,
-  .services-row,
-  .services-format-row,
-  .services-process,
-  .services-contact {
-    grid-template-columns: 1fr;
-  }
-
-  .services-hero-grid {
-    gap: 28px;
-  }
-
-  .services-title {
-    font-size: clamp(54px, 13vw, 92px);
-    line-height: 0.92;
-  }
-
-  .services-title-wrap {
-    gap: 14px;
-  }
-
-  .services-section {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-
-  .services-section .project-list {
-    margin-left: -24px;
-    margin-right: -24px;
-  }
-
-  .services-section-heading,
-  .services-process,
-  .services-contact {
-    gap: 24px;
-  }
-
-  .services-row {
-    gap: 14px;
-  }
-
-  .services-row h3 {
-    font-size: clamp(32px, 7vw, 50px);
-  }
-
-  .services-help-panel {
-    min-height: 100px;
-    border-left: 0;
-    border-top: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
-    padding-top: 18px;
-    padding-left: 0;
-  }
-
-  .services-format-title {
-    gap: 12px;
-  }
 }
 
 @media (max-width: 1180px) and (min-width: 981px) {
@@ -1414,11 +1158,7 @@ a.now-title:hover {
   }
 
   .home-pillar {
-    padding: 28px 18px;
-  }
-
-  .home-pillar--minor {
-    padding: 22px 18px;
+    padding: 56px 18px 64px;
   }
 
   .home-pillar-title {
@@ -1433,10 +1173,6 @@ a.now-title:hover {
     grid-column: 1;
     grid-row: 3;
     text-align: left;
-  }
-
-  .home-pillar--minor .home-pillar-link-meta {
-    grid-row: 2;
   }
 
   .home-intro p,
@@ -1589,84 +1325,16 @@ a.now-title:hover {
   .stream-section-heading {
     gap: 12px;
   }
+}
 
-  .services-hero {
-    padding: 34px 18px 32px;
+/* Keeps the six menu items on one line on common phones. */
+@media (max-width: 420px) {
+  .site-nav {
+    gap: 10px !important;
   }
 
-  .services-title {
-    font-size: clamp(42px, 15vw, 62px);
-    letter-spacing: -0.04em;
-    overflow-wrap: anywhere;
-  }
-
-  .services-title-wrap {
-    gap: 12px;
-  }
-
-  .services-hero-mark .services-format-mark {
-    width: 22px;
-    height: 22px;
-  }
-
-  .services-hero-copy,
-  .services-process-copy {
-    font-size: 16px;
-    line-height: 1.55;
-  }
-
-  .services-section {
-    margin-top: 40px;
-    padding: 34px 18px 0;
-  }
-
-  .services-section-heading h2,
-  .services-process h2,
-  .services-contact h2 {
-    font-size: clamp(34px, 12vw, 52px);
-    letter-spacing: -0.035em;
-    overflow-wrap: anywhere;
-  }
-
-  .services-section .project-list {
-    margin-left: -18px;
-    margin-right: -18px;
-  }
-
-  .services-row {
-    padding: 24px 0;
-  }
-
-  .services-row h3 {
-    font-size: clamp(30px, 10vw, 44px);
-    letter-spacing: -0.03em;
-    overflow-wrap: anywhere;
-  }
-
-  .services-format-title {
-    gap: 10px;
-  }
-
-  .services-format-mark {
-    width: 20px;
-    height: 20px;
-  }
-
-  .services-format-deliverables {
-    font-size: 14px;
-  }
-
-  .services-help-panel {
-    min-height: 82px;
-    padding-top: 14px;
-  }
-
-  .services-contact {
-    padding-bottom: 46px;
-  }
-
-  .services-email-link {
-    width: 100%;
-    text-align: center;
+  .site-nav-link {
+    font-size: 13px !important;
+    letter-spacing: -0.02em;
   }
 }

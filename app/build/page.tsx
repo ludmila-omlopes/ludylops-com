@@ -37,7 +37,7 @@ export default function BuildPage() {
         >
           Projetos.
         </h1>
-        <p className="simple-lede" style={{ marginTop: 16, fontSize: 18, maxWidth: 620, lineHeight: 1.4 }}>
+        <p className="simple-lede" style={{ marginTop: 32, fontSize: 18, maxWidth: 620, lineHeight: 1.4 }}>
           Ferramentas open source que eu crio para a minha live, e algumas para todo
           mundo. Está tudo no GitHub.
         </p>

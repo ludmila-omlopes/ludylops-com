@@ -82,7 +82,7 @@ export default function BlogPage() {
           >
             Blog.
           </h1>
-          <p className="simple-lede" style={{ marginTop: 16, fontSize: 18, maxWidth: 620, lineHeight: 1.4 }}>
+          <p className="simple-lede" style={{ marginTop: 32, fontSize: 18, maxWidth: 620, lineHeight: 1.4 }}>
             Ensaios e notas sobre tecnologia, jogos, cripto, ferramentas e experimentos
             pelo caminho.
           </p>
