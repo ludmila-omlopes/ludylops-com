@@ -133,9 +133,9 @@ export default function HomePage() {
                 rel="noreferrer"
               >
                 <span className="home-pillar-link-title">{project.title}</span>
-                <span className="home-pillar-link-description">{project.description}</span>
-                <span className="home-pillar-link-meta" aria-hidden>
-                  ↗
+                <span className="home-pillar-link-description">{project.summary}</span>
+                <span className="home-pillar-link-meta">
+                  {project.kind} <span aria-hidden>↗</span>
                 </span>
               </a>
             ))}

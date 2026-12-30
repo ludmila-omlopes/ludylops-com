@@ -1,54 +1,106 @@
 export type Project = {
   title: string;
-  description: string;
+  /** What it is, in a few words anyone understands. */
+  kind: string;
+  /** One sentence saying what it does. Also used on the home page. */
+  summary: string;
+  /** How it works, for the projects page. */
+  details?: readonly string[];
   href: string;
+  /** Source code, when href points somewhere else. */
+  repo?: string;
   /** Shown on the home page too. */
   featured?: boolean;
 };
 
+const GITHUB = "https://github.com/ludmila-omlopes";
+
 export const PROJECTS: Project[] = [
   {
     title: "ludylops.live",
-    description:
-      "Nasceu da minha própria live: o chat interage, sugere jogos e manda quotes pra tela, tudo integrado com Streamer.bot e OBS.",
+    kind: "Site da minha live",
+    summary:
+      "O lugar onde o público participa da minha live: junta pontos assistindo e usa esses pontos para mexer no que acontece na tela.",
+    details: [
+      "Quem assiste ganha pipetz, os pontos da live, e aparece no ranking.",
+      "Dá para apostar pipetz, sugerir jogos e vídeos e resgatar efeitos que aparecem na transmissão.",
+      "Por trás, ele liga o chat do YouTube ao OBS, o programa que uso para transmitir.",
+    ],
     href: "https://ludylops.live",
+    repo: `${GITHUB}/ludylops-live`,
     featured: true,
   },
   {
     title: "filazo.app",
-    description:
-      "Uma biblioteca que junta listas de jogos de várias fontes, feita para aposentar a planilha de \"o que jogar depois\".",
+    kind: "App para organizar jogos",
+    summary:
+      "Junta num lugar só os jogos que você tem na Steam, no PlayStation e no Xbox, e ajuda a escolher o próximo.",
+    details: [
+      "O mesmo jogo em duas plataformas aparece uma vez só.",
+      "Dá para marcar o que você tem, o que quer e o que está jogando, e escrever um diário de cada jogo.",
+      "Tem versão gratuita, em português e em inglês.",
+    ],
     href: "https://filazo.app",
+    repo: `${GITHUB}/filazo`,
     featured: true,
   },
   {
     title: "YouTube Analyzer MCP",
-    description:
-      "Ferramenta local que usa o Gemini para analisar vídeos do YouTube: pesquisar e resumir sem assistir tudo de novo.",
-    href: "https://github.com/ludmila-omlopes/youtube-video-analyzer-mcp",
+    kind: "Ferramenta para assistentes de IA",
+    summary:
+      "Faz um assistente de IA, como o Claude, assistir a um vídeo do YouTube por você e responder perguntas sobre ele.",
+    details: [
+      "Resume o vídeo e aponta em que momento cada assunto aparece.",
+      "Funciona também com vídeos longos, como gravações de live.",
+      "MCP é o padrão que conecta o assistente a ferramentas de fora. Quem analisa o vídeo é o Gemini, do Google.",
+    ],
+    href: `${GITHUB}/youtube-video-analyzer-mcp`,
     featured: true,
   },
   {
     title: "Video Timeline Copilot",
-    description:
-      "Gera timelines editáveis a partir da transcrição do vídeo. A parte chata da edição, automatizada.",
-    href: "https://github.com/ludmila-omlopes/video-timeline-copilot",
+    kind: "Edição de vídeo com IA",
+    summary:
+      "Você pede um corte a um agente de IA e recebe uma timeline para abrir e ajustar no seu editor de vídeo.",
+    details: [
+      "Transcreve a gravação e usa o texto para achar silêncios e trechos repetidos.",
+      "Entrega cortes e legendas editáveis, em vez de um vídeo fechado.",
+      "Funciona com DaVinci Resolve, Final Cut Pro e outros editores que abrem FCPXML.",
+    ],
+    href: `${GITHUB}/video-timeline-copilot`,
     featured: true,
   },
   {
     title: "Talk to the Other Side",
-    description: "Tradutor Estrangeiro <-> português para fãs de Ordem Paranormal RPG.",
+    kind: "Brinquedo para fãs de RPG",
+    summary: "Um tradutor dos símbolos de Ordem Paranormal, o RPG de mesa brasileiro.",
+    details: [
+      "Você digita um texto e ele vira símbolos, ou clica nos símbolos para descobrir o que dizem.",
+      "Tem dois alfabetos: o do Estrangeiro e o do Outro Lado.",
+      "É um projeto de fã, sem ligação oficial com Ordem Paranormal.",
+    ],
     href: "https://other-side-nine.vercel.app/",
+    repo: `${GITHUB}/other-side`,
   },
   {
     title: "Lens Agora",
-    description: "Um marketplace social na web3. Atualmente sendo migrado e repensado.",
+    kind: "Marketplace de arte digital",
+    summary:
+      "Um lugar para criar, vender e comentar arte digital em NFT dentro do Lens, uma rede social na web3.",
+    details: [
+      "Quem cria pode lançar uma peça única ou uma série.",
+      "Ganhou um hackathon do Lens.",
+      "No momento, está sendo migrado e repensado.",
+    ],
     href: "https://lensagora.xyz",
+    repo: `${GITHUB}/lens-agora`,
   },
   {
     title: "ludylops.com",
-    description: "Este site: projetado, escrito e construído por mim, do design ao deploy.",
-    href: "https://ludylops.com",
+    kind: "Este site",
+    summary: "O site em que você está agora, projetado, escrito e construído por mim, do design ao deploy.",
+    href: "/",
+    repo: `${GITHUB}/ludylops-com`,
   },
 ];
 

@@ -790,6 +790,94 @@ a.home-pillar-link:hover .home-pillar-link-title {
   border-bottom: 0;
 }
 
+/* Projects page: what each one is on the left, how it works on the right */
+
+.project-list {
+  border-top: 1px solid var(--fg);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 64px;
+  padding: 56px 40px 60px;
+}
+
+.project + .project {
+  border-top: 1px solid var(--fg);
+}
+
+.project-kind {
+  margin: 0 0 14px;
+  font-size: 15px;
+  opacity: 0.65;
+}
+
+.project-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4vw, 56px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+}
+
+.project-body {
+  max-width: 620px;
+}
+
+.project-summary {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.project-details {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding-left: 18px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--fg) 72%, transparent);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 24px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.project-links a {
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 980px) {
+  .project {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 44px 24px 48px;
+  }
+}
+
+@media (max-width: 620px) {
+  .project {
+    padding: 40px 18px 44px;
+  }
+
+  .project-title {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+
+  .project-summary {
+    font-size: 18px;
+  }
+}
+
 /* Blog index: one heading per topic */
 
 .blog-topic-title {
@@ -982,7 +1070,6 @@ a.now-title:hover {
     line-height: 0.92 !important;
   }
 
-  .project-row,
   .tinker-row,
   .blog-list-row {
     grid-template-columns: 48px minmax(0, 1fr) !important;
@@ -990,20 +1077,17 @@ a.now-title:hover {
     padding: 26px 24px !important;
   }
 
-  .project-title,
   .tinker-title,
   .blog-list-title {
     font-size: clamp(32px, 7vw, 50px) !important;
     overflow-wrap: anywhere;
   }
 
-  .project-description,
   .tinker-description,
   .blog-list-row > div {
     grid-column: 2 !important;
   }
 
-  .project-row > span:last-child,
   .blog-list-date {
     grid-column: 2 !important;
     text-align: left !important;
@@ -1163,17 +1247,14 @@ a.now-title:hover {
     line-height: 1.55 !important;
   }
 
-  .project-row,
   .tinker-row,
   .blog-list-row {
     grid-template-columns: 1fr !important;
     padding: 22px 18px !important;
   }
 
-  .project-description,
   .tinker-description,
   .blog-list-row > div,
-  .project-row > span:last-child,
   .blog-list-date {
     grid-column: auto !important;
   }
@@ -1183,7 +1264,6 @@ a.now-title:hover {
     font-size: clamp(42px, 15vw, 62px) !important;
   }
 
-  .project-title,
   .tinker-title,
   .blog-list-title {
     font-size: clamp(30px, 10vw, 44px) !important;
