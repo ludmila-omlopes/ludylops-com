@@ -27,6 +27,9 @@ export function Footer() {
         <a href={SITE.GH_URL} target="_blank" rel="noreferrer" style={linkStyle}>
           GitHub
         </a>
+        <a href={SITE.IG_URL} target="_blank" rel="noreferrer" style={linkStyle}>
+          Instagram
+        </a>
         <a href={SITE.X_URL} target="_blank" rel="noreferrer" style={linkStyle}>
           X
         </a>
@@ -38,7 +41,7 @@ export function Footer() {
         </a>
       </div>
       <div className="site-footer-credit" style={{ opacity: 0.6 }}>
-        Feito com amor (e Codex) por Ludmila Lopes &#x1FA77;
+        Feito com amor por Ludmila Lopes &#x1FA77;
       </div>
     </footer>
   );
