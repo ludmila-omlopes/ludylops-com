@@ -43,7 +43,7 @@ export default function BuildPage() {
         </p>
       </section>
       <section style={{ marginTop: 24 }}>
-        <ProjectList projects={PROJECTS} ariaLabel="Projetos open source" />
+        <ProjectList projects={PROJECTS} />
       </section>
     </main>
   );

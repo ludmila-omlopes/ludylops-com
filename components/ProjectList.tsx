@@ -1,61 +1,75 @@
+import Image from "next/image";
 import type { Project } from "@/lib/projects";
 
 type ProjectListProps = {
   projects: readonly Project[];
-  ariaLabel?: string;
 };
 
-function isExternalHref(href: string) {
-  return href.startsWith("http://") || href.startsWith("https://");
+// Internal links and projects that live only on GitHub need no separate "open" link.
+function projectLinks({ href, repo }: Project): Array<[string, string]> {
+  const links: Array<[string, string]> = [];
+
+  if (href.startsWith("https://github.com/")) {
+    links.push(["Ver no GitHub", href]);
+  } else if (href.startsWith("https://")) {
+    links.push(["Abrir o site", href]);
+  }
+
+  if (repo) {
+    links.push(["Ver o código", repo]);
+  }
+
+  return links;
 }
 
-export function ProjectList({ projects, ariaLabel }: ProjectListProps) {
-  const fg = "var(--fg)";
-
+export function ProjectList({ projects }: ProjectListProps) {
   return (
-    <div className="project-list" aria-label={ariaLabel} style={{ borderTop: `1px solid ${fg}` }}>
-      {projects.map((project) => {
-        const isExternal = isExternalHref(project.href);
-
-        return (
-          <a
-            className="project-row"
-            key={project.href}
-            href={project.href}
-            target={isExternal ? "_blank" : undefined}
-            rel={isExternal ? "noreferrer" : undefined}
-            style={{
-              display: "grid",
-              gridTemplateColumns: "minmax(0, 1fr) 320px 60px",
-              gap: 28,
-              alignItems: "center",
-              padding: "32px 40px",
-              borderBottom: `1px solid ${fg}`,
-              textDecoration: "none",
-              color: fg,
-            }}
-          >
-            <span
-              className="project-title"
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "clamp(40px, 4vw, 56px)",
-                fontWeight: 800,
-                lineHeight: 1,
-                letterSpacing: "-0.03em",
-              }}
-            >
-              {project.title}
-            </span>
-            <span className="project-description" style={{ fontSize: 15, opacity: 0.75 }}>
-              {project.description}
-            </span>
-            <span style={{ textAlign: "right", fontSize: 22 }} aria-hidden>
-              {isExternal ? "↗" : "→"}
-            </span>
-          </a>
-        );
-      })}
+    <div className="project-list">
+      {projects.map((project) => (
+        <article className="project" key={project.title}>
+          <div>
+            <p className="project-kind">{project.kind}</p>
+            <h2 className="project-title">{project.title}</h2>
+          </div>
+          <div className="project-body">
+            <p className="project-summary">{project.summary}</p>
+            {project.details ? (
+              <ul className="project-details">
+                {project.details.map((detail) => (
+                  <li key={detail}>{detail}</li>
+                ))}
+              </ul>
+            ) : null}
+            <p className="project-links">
+              {projectLinks(project).map(([label, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${label}: ${project.title}`}
+                >
+                  {label} <span aria-hidden>↗</span>
+                </a>
+              ))}
+            </p>
+          </div>
+          {project.shots ? (
+            <div className="project-shots">
+              {project.shots.map(({ src, alt }) => (
+                <Image
+                  key={src}
+                  src={src}
+                  alt={alt}
+                  width={1600}
+                  height={1000}
+                  sizes="(max-width: 620px) 100vw, 50vw"
+                />
+              ))}
+            </div>
+          ) : null}
+        </article>
+      ))}
     </div>
   );
 }
