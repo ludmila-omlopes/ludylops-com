@@ -9,6 +9,8 @@ export type Project = {
   href: string;
   /** Source code, when href points somewhere else. */
   repo?: string;
+  /** Screenshots, 1600x1000, from public/projects. */
+  shots?: readonly { src: string; alt: string }[];
   /** Shown on the home page too. */
   featured?: boolean;
 };
@@ -28,6 +30,16 @@ export const PROJECTS: Project[] = [
     ],
     href: "https://ludylops.live",
     repo: `${GITHUB}/ludylops-live`,
+    shots: [
+      {
+        src: "/projects/ludylops-live-inicio.webp",
+        alt: "Página inicial do ludylops.live, com o título “Oi, eu sou a Ludylops. Eu jogo, o chat palpita.”",
+      },
+      {
+        src: "/projects/ludylops-live-apostas.webp",
+        alt: "Página de apostas do ludylops.live, com as rodadas abertas e o total de pipetz em jogo",
+      },
+    ],
     featured: true,
   },
   {
@@ -86,14 +98,13 @@ export const PROJECTS: Project[] = [
     title: "Lens Agora",
     kind: "Marketplace de arte digital",
     summary:
-      "Um lugar para criar, vender e comentar arte digital em NFT dentro do Lens, uma rede social na web3.",
+      "Era um lugar para criar, vender e comentar arte digital em NFT dentro do Lens, uma rede social na web3.",
     details: [
-      "Quem cria pode lançar uma peça única ou uma série.",
+      "Quem criava podia lançar uma peça única ou uma série.",
       "Ganhou um hackathon do Lens.",
-      "No momento, está sendo migrado e repensado.",
+      "O projeto foi descontinuado, mas o código continua aberto.",
     ],
-    href: "https://lensagora.xyz",
-    repo: `${GITHUB}/lens-agora`,
+    href: `${GITHUB}/lens-agora`,
   },
   {
     title: "ludylops.com",

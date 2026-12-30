@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Project } from "@/lib/projects";
 
 type ProjectListProps = {
@@ -53,6 +54,20 @@ export function ProjectList({ projects }: ProjectListProps) {
               ))}
             </p>
           </div>
+          {project.shots ? (
+            <div className="project-shots">
+              {project.shots.map(({ src, alt }) => (
+                <Image
+                  key={src}
+                  src={src}
+                  alt={alt}
+                  width={1600}
+                  height={1000}
+                  sizes="(max-width: 620px) 100vw, 50vw"
+                />
+              ))}
+            </div>
+          ) : null}
         </article>
       ))}
     </div>
