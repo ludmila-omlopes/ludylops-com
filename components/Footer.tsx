@@ -41,7 +41,7 @@ export function Footer() {
         </a>
       </div>
       <div className="site-footer-credit" style={{ opacity: 0.6 }}>
-        Feito com amor (e Codex) por Ludmila Lopes &#x1FA77;
+        Feito com amor por Ludmila Lopes &#x1FA77;
       </div>
     </footer>
   );
